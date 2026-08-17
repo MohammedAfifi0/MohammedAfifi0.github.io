@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Afify — Head of AI and Computer Engineer</title>
+<meta name="description" content="I design production AI systems and own them from architecture through deployment. Agentic RAG, multi-tenant platforms, voice interfaces.">
+<meta property="og:title" content="Mohamed Afify — Head of AI and Computer Engineer">
+<meta property="og:description" content="I design production AI systems and own them from architecture through deployment.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#0f2242; --ink-soft:#3d4a5c; --ground:#f6f4ef;
+    --accent:#f4623f; --rule:#e3ded4; --card:#fffdfa;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#f2efe8; --ink-soft:#a8b1bf; --ground:#14161a;
+           --accent:#ff7a58; --rule:#2a2e35; --card:#1a1d22; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--ground); color:var(--ink);
+    font:16px/1.65 ui-sans-serif,-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:clamp(48px,9vw,110px) clamp(22px,5vw,32px) 96px}
+  h1{
+    font-size:clamp(30px,5.4vw,46px); line-height:1.12; letter-spacing:-.022em;
+    margin:0 0 20px; font-weight:760;
+  }
+  h1 .accent{color:var(--accent)}
+  .lede{font-size:clamp(17px,2.3vw,20px); color:var(--ink-soft); margin:0 0 14px; max-width:60ch}
+  h2{
+    font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-soft); font-weight:640; margin:64px 0 20px;
+  }
+  p{margin:0 0 16px; max-width:66ch}
+  .rule{height:1px;background:var(--rule);border:0;margin:0}
+  .item{padding:26px 0; border-bottom:1px solid var(--rule)}
+  .item:first-of-type{border-top:1px solid var(--rule)}
+  .item h3{margin:0 0 8px; font-size:17px; font-weight:680; letter-spacing:-.01em}
+  .item p{margin:0; color:var(--ink-soft); font-size:15.5px}
+  .tags{margin:12px 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:7px}
+  .tags li{
+    font-size:12.5px; color:var(--ink-soft); border:1px solid var(--rule);
+    border-radius:999px; padding:3px 11px; background:var(--card);
+  }
+  .contact a{
+    color:var(--ink); text-decoration:none; border-bottom:2px solid var(--accent);
+    padding-bottom:1px; font-weight:600;
+  }
+  .contact a:hover{color:var(--accent)}
+  footer{margin-top:72px; color:var(--ink-soft); font-size:13.5px}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <h1>I design production AI systems and own them from <span class="accent">architecture through deployment</span>.</h1>
+
+  <p class="lede">Mohamed Afify. Head of AI and Computer Engineer.</p>
+
+  <p>Most of my work is the same shape: a multi-tenant platform where an agent has to do something
+  consequential on a user's behalf, and be wrong rarely enough that the business can live with it. In
+  practice that means row-level security as the actual authorization boundary rather than middleware,
+  provider-abstracted model routing with ordered fallback chains, hybrid retrieval behind a fusion
+  layer, and agent loops bounded by per-turn budgets over steps, wall-clock, tokens and cost.</p>
+
+  <p>The part I care about more is measurement, because it is easy to build an evaluation harness that
+  cannot go down. I have had one report 55.6% recall when the true number was 100%, because its
+  ground-truth query did not mirror the production visibility predicate. I have had eight CI monitors
+  report success while measuring nothing, including the detector written to catch exactly that.</p>
+
+  <h2>Selected work</h2>
+
+  <div class="item">
+    <h3>Multi-tenant TLS certificate expiry monitoring SaaS</h3>
+    <p>Tenancy model, row-level security, the certificate probe, the notification ladder and billing.
+    58 row-level-security tests assert deny paths rather than only allow paths. The SSRF guard passes
+    its own already-resolved address into the socket call, so there is no second DNS resolution between
+    the check and the connect.</p>
+    <ul class="tags"><li>Multi-tenancy</li><li>Row-level security</li><li>Application security</li></ul>
+  </div>
+
+  <div class="item">
+    <h3>Real-time voice agent over PSTN telephony</h3>
+    <p>A duplex agent that answers real phone calls, debugged against live calls rather than
+    recordings. The opening greeting never changes, so it does not need a model: synthesised once at
+    boot, pre-chunked into 20ms frames, pushed the instant the socket opens. Turn-detection thresholds
+    are deliberately slower than the English defaults, trading latency for not interrupting the
+    caller.</p>
+    <ul class="tags"><li>Realtime audio</li><li>Latency budgets</li><li>Telephony</li></ul>
+  </div>
+
+  <div class="item">
+    <h3>Retrieval-augmented curriculum tutor</h3>
+    <p>Retrieval scoping enforced as a SQL predicate on document metadata rather than requested in a
+    prompt, so a persuasive question cannot serve material from outside a student's own curriculum. The
+    embedding migration ran on a live system as a shadow column with a parallel search function, and
+    the rollback script was written before the migration.</p>
+    <ul class="tags"><li>Retrieval</li><li>Live migrations</li><li>Postgres</li></ul>
+  </div>
+
+  <h2>How I work</h2>
+
+  <p>Agent-assisted, under written guardrails, and I would rather say that than have it discovered.
+  The architecture is mine, the definition of done is mine, and the CI gates exist precisely so a
+  harness cannot quietly violate an invariant. An architecture decision is not accepted without a
+  fresh-context review by someone who did not write it. That rule applies to my decisions too.</p>
+
+  <p>Languages that break standard pipelines are a specialism of mine rather than a market.
+  Orthographic normalisation applied symmetrically at index and query time, cross-lingual retrieval
+  gated on script change rather than score, turn-detection thresholds tuned against speech the
+  defaults were never built for. The problems generalise. The language is just where I met them.</p>
+
+  <h2>Contact</h2>
+
+  <p class="contact">I build for teams anywhere and keep hours that overlap Europe and the US.<br>
+  <a href="https://www.linkedin.com/in/mahmdafify/">LinkedIn</a></p>
+
+  <footer>Mohamed Afify</footer>
+
+</main>
+</body>
+</html>
